@@ -96,6 +96,7 @@ This repo is a **monorepo**: the **Express + SQLite API does not run on Vercel**
 3. If the build log shows **Vite succeeded** then **“No entrypoint found”**, set **Output Directory** to **`dist`** in the Vercel project settings, or push the latest [`frontend/vercel.json`](frontend/vercel.json) which pins `framework`, `buildCommand`, and `outputDirectory`.
 4. **Environment variables** (Production + Preview):
    - `VITE_API_BASE_URL` = full URL of your API hosted elsewhere (for example `https://your-api.onrender.com`). **Do not use `http://localhost:4000`** in production; browsers will call your machine, not the server.
+   - If this is missing or blank, the browser calls `/auth/login` on your Vercel domain (static hosting only), which often returns **405** or **404** — not your Express API.
 5. Redeploy.
 
 Host the API on **Render**, **Railway**, **Fly.io**, a VPS, or **Docker** on any host. Point `VITE_API_BASE_URL` and the API’s `FRONTEND_ORIGIN` (CORS) at your real Vercel URL (for example `https://lead-flow-v1.vercel.app`).

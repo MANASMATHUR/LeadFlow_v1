@@ -41,6 +41,8 @@ export function LoginScreen({ onLogin }: Props) {
           Email
           <input
             type="email"
+            name="email"
+            autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
@@ -50,6 +52,8 @@ export function LoginScreen({ onLogin }: Props) {
           Password
           <input
             type="password"
+            name="password"
+            autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
