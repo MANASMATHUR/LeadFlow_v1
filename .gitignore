@@ -3,4 +3,6 @@ dist
 *.log
 .env
 backend/leadflow.db
+backend/leadflow.db-shm
+backend/leadflow.db-wal
 backend/data
