@@ -2,6 +2,9 @@ import cors from "cors";
 import express from "express";
 import { env } from "./config/env.js";
 import "./db/client.js";
+import { ensureDemoDataIfEmpty } from "./seed/demoSeed.js";
+
+ensureDemoDataIfEmpty();
 import { requireAuth } from "./middleware/auth.js";
 import { errorHandler, notFound } from "./middleware/errorHandler.js";
 import { authRouter } from "./routes/auth.js";

@@ -174,9 +174,9 @@ cd ../frontend && npm install
 
 Ensure `JWT_SECRET` and other variables are set as in the table above. For a quick start, create `.env` from `.env.example` and replace placeholder values.
 
-### 3. Seed the database
+### 3. Seed the database (optional locally)
 
-Creates tables if needed, demo users, and sample leads with discussions (five or more leads).
+`npm run seed` wipes and reloads **all** demo data. On first start, the API also **bootstraps** an empty database: it creates the default admin user and five leads if `users` or `leads` are empty. That helps hosted deployments (for example Render) where you cannot easily run the CLI seed.
 
 ```bash
 cd backend
