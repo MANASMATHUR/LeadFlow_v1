@@ -12,4 +12,5 @@ RUN npm run build
 
 EXPOSE 4000
 
-CMD ["sh", "-c", "npm run seed && npm run start"]
+# Run `npm run seed` once via Render Shell (paid) or locally — not on every boot.
+CMD ["npm", "run", "start"]
